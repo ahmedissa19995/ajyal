@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>بحث مسحوبات العملاء</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            text-align: center;
+            padding: 30px;
+        }
+        h2 {
+            color: #333;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type=text] {
+            padding: 12px;
+            font-size: 16px;
+            width: 200px;
+            margin: 5px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            margin: 5px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            width: 90%;
+            background-color: white;
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #28a745;
+            color: white;
+        }
+        p.no-data {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>بحث مسحوبات العملاء</h2>
+
+<form method="POST">
+    <input type="text" name="search_client" placeholder="كود العميل" value="{{ search_client }}">
+    <input type="text" name="search_product" placeholder="كود الصنف" value="{{ search_product }}">
+    <button type="submit">بحث</button>
+    <button type="submit" name="search_client" value="">إظهار الكل</button>
+</form>
+
+{% if data %}
+<table>
+    <tr>
+        {% for col in columns %}
+            <th>{{ col }}</th>
+        {% endfor %}
+    </tr>
+    {% for row in data %}
+        <tr>
+            {% for col in columns %}
+                <td>{{ row[col] }}</td>
+            {% endfor %}
+        </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="no-data">لا توجد بيانات للعرض</p>
+{% endif %}
+
+</body>
+</html>
